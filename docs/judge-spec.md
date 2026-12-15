@@ -8,4 +8,4 @@
 - Maximum 3 iterations. Agent recursion limit 12. Carry forward unqueried agents; merge duplicate requests by agent.
 - Human-confirmed lessons only. Hints unlock deeper tools; they never raise confidence.
 - Consolidated report: probable cause, verified evidence, conflicts, confidence, iteration history, read-only checks, proposed actions requiring human approval, human decision.
-- Optional Grok Judge Reviewer is separate and advisory-only; it cannot change deterministic outputs or execute tools.
+- Optional OpenRouter Judge Reviewer is separate and advisory-only; it cannot change deterministic outputs or execute tools.

@@ -1,4 +1,4 @@
-"""CLI with commands needed to inspect the starter and verify Grok connectivity."""
+"""CLI with commands needed to inspect the starter and verify OpenRouter connectivity."""
 import argparse,os,json
 from pathlib import Path
 from .evidence import EvidenceStore,INCIDENTS_DIR

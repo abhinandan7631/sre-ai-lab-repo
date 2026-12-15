@@ -1,4 +1,4 @@
-"""Advisory-only Grok 4.6 Judge Reviewer, run after the deterministic report exists."""
+"""Advisory-only OpenRouter (Grok 4.6) Judge Reviewer, run after the deterministic report exists."""
 import argparse,json,re
 from pathlib import Path
 from pydantic import BaseModel,Field
@@ -25,13 +25,15 @@ def review_report(report,model=None):
             'category':str(report.get('root_cause_category',''))[:40], 'confidence':report.get('confidence',{}),'allowed_ids':allowed[:20]}
     try:
         if model is None:
-            from .llm import get_model
+            from .llm import get_model,model_name
             model=get_model()
+        else:
+            from .llm import model_name
         output=model.with_structured_output(ReviewOut).invoke([('system',SYSTEM),('human',json.dumps(packet))])
         result=output if isinstance(output,ReviewOut) else ReviewOut.model_validate(output)
         if not result.human_review_required or set(result.cited_ids)-set(allowed):raise ValueError('Evidence or approval guardrail failed')
         if any(re.search(r'\b(restart|rollback|deploy|delete|drop|patch|scale|execute|alter)\b',x,re.I) for x in result.read_only_checks):raise ValueError('Operational action rejected')
-        return {'status':'advisory','model':'xai:grok-4.6','review':result.model_dump(),'deterministic_verdict_unchanged':True}
+        return {'status':'advisory','model':model_name(),'review':result.model_dump(),'deterministic_verdict_unchanged':True}
     except Exception as e:return {'status':'unavailable','reason':type(e).__name__+': '+str(e)[:120]}
 def main():
     p=argparse.ArgumentParser();p.add_argument('incident');a=p.parse_args()

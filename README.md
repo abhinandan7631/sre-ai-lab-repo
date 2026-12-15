@@ -4,8 +4,8 @@ Welcome to the Breezewood Hotels SRE role-based lab. This is your **participant 
 
 ## Prerequisites
 - Python 3.11 or later, Cursor Agent, Git, GitHub CLI.
-- xAI Grok 4.6 API key (`XAI_API_KEY`), provisioned through your approved training process.
-- Internet access for Python dependencies and the xAI API.
+- OpenRouter API key (`OPENROUTER_API_KEY`). The default model is Grok 4.6 via OpenRouter (`openrouter:x-ai/grok-4.6`).
+- Internet access for Python dependencies and the OpenRouter API.
 
 ## Set up
 1. Open this repository root in Cursor.
@@ -16,7 +16,7 @@ Welcome to the Breezewood Hotels SRE role-based lab. This is your **participant 
     # macOS/Linux: source .venv/bin/activate
     pip install -r requirements.txt
 
-3. Set `XAI_API_KEY` privately in your terminal (never commit it). The default model is `xai:grok-4.6`.
+3. Set `OPENROUTER_API_KEY` privately in your terminal (never commit it). The default model is `openrouter:x-ai/grok-4.6`.
 4. Run:
 
     python -m sre_lab.cli model-check
@@ -38,13 +38,13 @@ The starter tests pass with the unfinished exercise modules skipped. The `diagno
 | 4 | Judge Skill + `judge.py` | `python -m sre_lab.cli judge-once INC-4821` |
 | 5 | `memory.py`, `loop.py` | `python -m sre_lab.cli trace INC-4821 --no-memory` |
 | 6 | `report.py` | `python -m sre_lab.cli diagnose INC-4821` |
-| Final | Optional Grok Judge Reviewer | `python -m sre_lab.judge_llm INC-4821` |
+| Final | Optional OpenRouter Judge Reviewer | `python -m sre_lab.judge_llm INC-4821` |
 
 ## Read-only and approval boundaries
-All agent tools must use `EvidenceStore`. The guard blocks writes. The optional reviewer requires explicitly verified evidence IDs in the report; if the report omits these it safely returns unavailable. The deterministic Judge makes the core decision; the Grok Judge Reviewer can only provide an advisory critique and cannot override it. Human approval is required for any remediation.
+All agent tools must use `EvidenceStore`. The guard blocks writes. The optional reviewer requires explicitly verified evidence IDs in the report; if the report omits these it safely returns unavailable. The deterministic Judge makes the core decision; the OpenRouter Judge Reviewer can only provide an advisory critique and cannot override it. Human approval is required for any remediation.
 
-## Working with Grok
-`SRE_LAB_MODEL=xai:grok-4.6` is the default. The offline reference model can be selected with `SRE_LAB_MODEL=offline` for reproducible tests and troubleshooting. Reference outputs in the HTML guide were captured with a deterministic reference implementation; hosted Grok wording may vary.
+## Working with OpenRouter
+`SRE_LAB_MODEL=openrouter:x-ai/grok-4.6` is the default (`langchain-openrouter` + `OPENROUTER_API_KEY`). The offline reference model can be selected with `SRE_LAB_MODEL=offline` for reproducible tests and troubleshooting. Reference outputs in the HTML guide were captured with a deterministic reference implementation; hosted wording may vary.
 
 ## Repository contents
 - `incidents/`: three synthetic incidents.
